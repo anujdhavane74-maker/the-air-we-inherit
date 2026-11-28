@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Responsive QA | The Air We Inherit</title>
+    <style>
+      body {
+        background: #252a2c;
+        color: white;
+        font: 16px system-ui;
+        margin: 0;
+      }
+      label {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px;
+      }
+      iframe {
+        display: block;
+        margin: 0 auto;
+        border: 0;
+        width: 390px;
+        height: 844px;
+        background: #121713;
+      }
+      output {
+        font: 13px monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <label
+      >Test viewport
+      <select id="size">
+        <option>320</option>
+        <option selected>390</option>
+        <option>768</option>
+        <option>1280</option>
+      </select>
+      CSS pixels</label
+    ><output id="result" role="status"></output><iframe title="Documentary under test"></iframe>
+    <script>
+      const frame = document.querySelector('iframe'),
+        size = document.querySelector('select'),
+        result = document.querySelector('output');
+      frame.src = location.pathname.startsWith('/tests/') ? '../dist/index.html' : './index.html';
+      function measure() {
+        const doc = frame.contentDocument;
+        if (!doc?.documentElement) return;
+        const w = doc.documentElement.clientWidth;
+        result.textContent = 'Layout ' + w + 'px / content ' + doc.documentElement.scrollWidth + 'px';
+      }
+      size.onchange = () => {
+        frame.style.width = size.value + 'px';
+        frame.style.height = size.value === '320' ? '660px' : '844px';
+        requestAnimationFrame(measure);
+      };
+      frame.onload = () => {
+        new ResizeObserver(measure).observe(frame.contentDocument.documentElement);
+        measure();
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+# Delhi AQI observatory
+
+The dashboard displays the official city AQI for Delhi on India’s 0–500 scale. It reports the index published by CPCB. The reference time is 16:00 Indian Standard Time, covering the preceding 24 hours. It also displays the prominent pollutants and number of participating stations in the bulletin. Each date links to its underlying PDF. A city index cannot establish neighbourhood or individual exposure.
+
+## Acquisition and freshness
+
+Fourteen daily PDFs dated 10–23 November 2026 were downloaded from CPCB. The Delhi row in each PDF was extracted using pdftotext and compared against all four fields in the shipped archive. All fourteen matched, including category. Example PDF: [CPCB, 23 November 2026](https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20261123.pdf). On that date the bulletin recorded 260, Poor, PM2.5, and 58 of 59 reporting stations.
+
+On first approach to the observatory or when the visitor presses “Check latest bulletin”, the browser fetches the [India Air Quality Tracker mirror](https://apoorvsingh090.github.io/india-air-quality-tracker/data/latest.json). This independently maintained service extracts the dated CPCB city bulletin. This project reads only sources.bulletin.status and the Delhi record’s bulletin object. The same feed carries modeled and US-scale station data in separate properties, which the dashboard never reads. During validation on 23 November 2026 the endpoint returned HTTP 200 with Access-Control-Allow-Origin set to an asterisk, and the mirror’s 22 November Delhi record (239) agreed with that day’s CPCB PDF. By the time the site was tested, the official 23 November PDF was available. It takes precedence over the slower mirror.
+
+The reading timestamp comes from the observation, never the retrieval time. Reports older than 36 hours are labelled delayed. Future readings, invalid dates, impossible index values are rejected. A mirror edition older than the verified PDF produces a dated notice. For the same date the official PDF takes precedence. Missing optional metadata is labelled unspecified. The service makes one automatic request on first visibility, plus requests explicitly initiated by the visitor, with an eight-second timeout. The archive is immediately usable during upstream outages or offline browsing of already-loaded assets. An in-flight response preserves any date selected while it was loading. If a refresh fails after a successful fetch, the reading returns to the latest bundled archive date unless the reader selected a date during the request. The failure notice names the archive date on display.
+
+## Interpreting the chart
+
+Each dot is the CPCB city AQI on the labelled day. The continuous line joins consecutive daily observations. The selectors show the final seven days or all fourteen days of this verified archive. Checking the latest bulletin updates the large readout and leaves the historical plot’s explicit date range intact. The user can inspect dates by touch, keyboard slider or numerical table. The chart maps value zero to its bottom gridline and 500 to its top. The reading shows its category and numerical interval together. A keyboard-accessible disclosure lists all six intervals. The category thresholds are from CPCB’s [National Air Quality Index report](https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf), Table 3.2.
+
+## Maintenance and tests
+
+To extend this fixed archive, obtain the official PDFs from https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_YYYYMMDD.pdf, inspect their dates, and transcribe and check the Delhi rows. Update the date range and tests together. Changing the mirror requires reviewing the parser, site CSP and provenance notice.
+
+Run `node --test tests/dashboard.test.cjs` from the project root. Nine automated regression groups cover source selection, exclusion of model values, malformed/future records, data age, missing metadata, category boundaries, chronological continuity, bulletin source URLs, success followed by failure, a selection made during a pending request, and same-date or lagging mirror results. The live mirror and source-PDF comparison were checked separately against real network responses. A new mirror row can appear only after CPCB publishes a report and the independent mirror ingests it.

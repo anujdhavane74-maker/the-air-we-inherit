@@ -1,0 +1,316 @@
+.bf-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  border: 1px solid #49504a;
+  color: #f3f2e9;
+  background: #14191b;
+  min-width: 0;
+}
+.bf-figure {
+  background-color: #17201f;
+  background-image:
+    linear-gradient(#72968a12 1px, transparent 1px),
+    linear-gradient(90deg, #72968a12 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 47%, #2d413a 0%, #172320 52%, #141b1b 85%);
+  background-size:
+    26px 26px,
+    26px 26px,
+    100% 100%;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #49504a;
+  padding: 1rem 1.25rem;
+}
+.bf-figure-top,
+.bf-figure-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  color: #d3d9cf;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.bf-figure-top > span,
+.bf-figure-key > span {
+  letter-spacing: 0.065em;
+}
+.bf-figure-top > span {
+  text-transform: uppercase;
+}
+.bf-motion,
+.bf-close,
+.bf-stages button {
+  background: transparent;
+  color: inherit;
+  border: 1px solid #626b61;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 0;
+}
+.bf-motion:hover,
+.bf-close:hover {
+  border-color: #e4fa62;
+  color: #e4fa62;
+}
+.bf-anatomy {
+  width: 100%;
+  height: clamp(16.5rem, 25vw, 23rem);
+  display: block;
+  overflow: visible;
+  flex: 1;
+  min-height: 16.5rem;
+  max-height: 24rem;
+}
+.bf-figure-key {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.bf-key-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 500;
+}
+.bf-key-label::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  background: #e4fa62;
+  border-radius: 50%;
+}
+[data-stage='2'] .bf-key-label::before {
+  width: .7rem;
+  background: #e2a18c;
+  border: 1px solid #f6beaa;
+  border-radius: 55%;
+}
+.bf-figure-key > span {
+  margin-left: auto;
+  color: #bdc8bd;
+  letter-spacing: 0;
+}
+.bf-track,
+.bf-pointer {
+  opacity: 0;
+  pointer-events: none;
+}
+[data-stage='0'] .bf-track-0,
+[data-stage='1'] .bf-track-1,
+[data-stage='2'] .bf-track-2,
+[data-stage='0'] .bf-pointer-0,
+[data-stage='1'] .bf-pointer-1,
+[data-stage='2'] .bf-pointer-2 {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bf-body:not(.bf-still) :is(.bf-pointer, .bf-track, .bf-heart) {
+    transition: opacity .4s ease;
+  }
+}
+.bf-heart {
+  opacity: 0.35;
+}
+[data-stage='2'] .bf-heart {
+  opacity: 1;
+}
+.bf-story {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(1.3rem, 4vw, 3.5rem);
+}
+.bf-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: clamp(1.4rem, 3vw, 2.8rem);
+}
+.bf-stages button {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  padding: 0.6rem 0.78rem;
+}
+.bf-stages button[aria-pressed='true'] {
+  color: #182020;
+  background: #e4fa62;
+  border-color: #e4fa62;
+}
+.bf-copy h3 {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: clamp(1.65rem, 2.5vw, 2.55rem);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  color: #f3f2e9;
+  margin: 0 0 1rem;
+}
+.bf-copy p,
+.bf-film-below p {
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #d3d8ce;
+  margin: 0;
+}
+.bf-source,
+.bf-anatomy-ref,
+.bf-film-refs a {
+  color: #e4fa62;
+  font-size: 0.88rem;
+  text-underline-offset: 0.22em;
+  text-decoration: underline;
+}
+.bf-health-sources {
+  margin-top: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+}
+.bf-modal-open {
+  overflow: hidden;
+}
+.bf-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(900px, 94vw);
+  max-width: 94vw;
+  max-height: 92dvh;
+  overflow: auto;
+  padding: 0;
+  border: 1px solid #5b6258;
+  color: #f3f2e9;
+  background: #14191b;
+  box-shadow: 0 20px 100px #0009;
+}
+.bf-dialog:not([open]) {
+  display: none;
+}
+.bf-dialog::backdrop {
+  background: rgb(5 9 10 / 90%);
+}
+.bf-film-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 1.15rem 1.5rem;
+}
+.bf-film-head p {
+  font:
+    500 0.75rem/1.35 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #e4fa62;
+  margin: 0 0 0.35rem;
+}
+.bf-film-head h2 {
+  font-family: inherit;
+  color: inherit;
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin: 0;
+}
+.bf-close {
+  font-size: 1.1rem;
+  min-width: 44px;
+  min-height: 44px;
+}
+.bf-film {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  display: block;
+  background: #080d0c;
+}
+.bf-film-below {
+  padding: 1rem 1.5rem 1.4rem;
+}
+.bf-film-below > p {
+  font-size: 0.9rem;
+}
+.bf-transcript {
+  border-top: 1px solid #48504a;
+  margin-top: 0.85rem;
+}
+.bf-transcript summary {
+  cursor: pointer;
+  color: #f1f0e5;
+  font-weight: 600;
+  padding: 1rem 0 0.4rem;
+}
+.bf-transcript > p {
+  margin-top: 0.75rem;
+}
+.bf-transcript ol {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+.bf-transcript li {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  padding: 0.55rem 0;
+  border-top: 1px solid #383e38;
+}
+.bf-transcript strong {
+  color: #f5f2e9;
+}
+.bf-transcript time {
+  color: #e4fa62;
+  font:
+    500 0.8rem/1.6 ui-monospace,
+    monospace;
+}
+.bf-body button:focus-visible,
+.bf-body a:focus-visible,
+.bf-dialog :focus-visible {
+  outline: 3px solid #e4fa62;
+  outline-offset: 3px;
+}
+@media (max-width: 730px) {
+  .bf-body {
+    grid-template-columns: 1fr;
+  }
+  .bf-figure {
+    border-right: 0;
+    border-bottom: 1px solid #49504a;
+    padding: 0.8rem;
+  }
+  .bf-story {
+    padding: 1.3rem;
+  }
+  .bf-anatomy {
+    height: 17rem;
+    flex: none;
+  }
+  .bf-figure-key > span {
+    width: 100%;
+    margin-left: 0;
+  }
+  .bf-film-head,
+  .bf-film-below {
+    padding: 1rem;
+  }
+  .bf-stages {
+    margin-bottom: 1.25rem;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .bf-dialog .bf-film {
+    max-height: 52dvh;
+    object-fit: contain;
+  }
+}

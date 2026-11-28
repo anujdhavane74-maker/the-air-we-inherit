@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Layout audit</title>
+<h1>Page layout audit</h1><output id="report">Running</output><iframe title="Audit viewport" style="display:block;border:0;height:900px"></iframe>
+<script>
+(async () => {
+ const frame = document.querySelector("iframe");
+ const release = new URL("../dist/", location.href);
+ const sitemap = new DOMParser().parseFromString(await (await fetch(new URL("sitemap.xml", release))).text(), "application/xml");
+ const paths = [...sitemap.querySelectorAll("loc")].map(el=> new URL(el.textContent).pathname);
+ paths.push("/assets/photos/photography.html");
+ let checked=0,issues=[];
+ const visible = el=>el.getBoundingClientRect().width>0;
+ function overlap(a,b){
+   return Math.min(a.right,b.right)>Math.max(a.left,b.left)+1 && Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+1;
+ }
+ for(const path of paths){
+    const loaded = new Promise(resolve=>frame.onload=resolve);
+    frame.src=new URL(path.slice(1),release);await loaded;
+    const doc=frame.contentDocument;
+    await doc.fonts.ready;
+    for(const width of [320,390,768,1024,1440,2048]){
+      frame.style.width=width+"px";
+      await new Promise(r=>requestAnimationFrame(r));
+      await doc.fonts.ready;
+      const html=doc.documentElement;
+      const issue=reason=>issues.push({path,width,reason});
+      if(html.scrollWidth>html.clientWidth+1)issue("root overflow "+(html.scrollWidth-html.clientWidth));
+      const menu=doc.querySelector(".chapter-menu");
+      const sets=[".site-brand,.mode-nav,.chapter-menu > summary",".mode-nav a",".wind-options button",".hotspots button",".track-controls button",".journey nav a"];
+      for(const selector of sets){
+        const boxes=[...doc.querySelectorAll(selector)].filter(visible).map(el=>el.getBoundingClientRect());
+        for(let a=0;a<boxes.length;a++)for(let b=a+1;b<boxes.length;b++)if(overlap(boxes[a],boxes[b]))issue("overlap "+selector);
+      }
+      const rails=[...doc.querySelectorAll(".site-bar,.chapter-body,.scene-content,.chapter-lead,.wind-console-inner,.foot,.hero-wrap,.narrative-inner,.health-note-inner")].filter(visible).map(el=>el.getBoundingClientRect().left+parseFloat(getComputedStyle(el).paddingLeft));
+      if(rails.length && Math.max(...rails)-Math.min(...rails)>1.2)issue("alignment "+rails.join(","));
+      if(menu){
+        menu.open=true;
+        const panel=menu.querySelector("nav");
+        if(panel.scrollWidth>panel.clientWidth+1)issue("menu overflow");
+        menu.open=false;
+      }
+      checked++;
+    }
+    document.querySelector("output").textContent=JSON.stringify({checked,issues});
+ }
+ document.querySelector("output").dataset.finished="true";
+})().catch(e=>document.querySelector("output").textContent=e.toString())
+</script></html>

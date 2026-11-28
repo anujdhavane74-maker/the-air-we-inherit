@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Air We Inherit | An Interactive Air Pollution Documentary</title>
+    <meta
+      name="description"
+      content="Explore Delhi’s air, the health effects of fine particles, and what Beijing and London changed. A photographic documentary with a sourced AQI dashboard and clean-air policy lab."
+    />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="theme-color" content="#111615" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://apoorvsingh090.github.io; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="canonical" href="https://the-air-we-inherit-fieldnotes.belovedglove.chatgpt.site/" />
+    <meta property="og:url" content="https://the-air-we-inherit-fieldnotes.belovedglove.chatgpt.site/" />
+    <meta
+      property="og:image"
+      content="https://the-air-we-inherit-fieldnotes.belovedglove.chatgpt.site/assets/photos/delhi-hero.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="Delhi skyline at sunset, photographed from Connaught Place in 2006."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Air We Inherit" />
+    <meta
+      property="og:description"
+      content="An interactive documentary on the air we share. Delhi · Beijing · London."
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="font"
+      href="assets/fonts/barlow-condensed-800.woff"
+      type="font/woff"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="bodyfilm.css" />
+    <link rel="stylesheet" href="citylab.css" />
+    <link rel="stylesheet" href="navigation.css">
+    <script defer src="navigation.js"></script>
+    <script defer src="main.js"></script>
+    <script defer src="dashboard.js"></script>
+    <script defer src="bodyfilm.js"></script>
+    <script defer src="citylab.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to documentary</a>
+    <header class="site-mast"><div class="site-bar">
+    <a class="site-brand" href="index.html"><img src="assets/mark.svg" alt="" width="32" height="32">Air Inherit<span>.</span></a>
+    <nav class="mode-nav" aria-label="Primary navigation"><a href="index.html" aria-current="page">Documentary</a><a href="understand/">Understand &amp; Act</a><a href="action-lab/">Action Lab</a></nav>
+    <details class="chapter-menu"><summary><span class="menu-icon" aria-hidden="true"></span>Index</summary>
+    <nav class="chapter-menu-content" aria-label="Site index"><div><strong>Documentary</strong>
+    <a href="index.html#chapters">Documentary chapters</a><a href="index.html#delhi">Delhi AQI</a>
+    <a href="index.html#health">Health film chapter</a><a href="index.html#cities">City comparisons</a>
+    <a href="index.html#lab">Policy brief builder</a><a href="index.html#sources">Sources</a></div>
+    <div><strong>Understand the air</strong><a href="understand/why-delhi/">Why Delhi?</a><a href="understand/pollution-sources/">Where particles come from</a><a href="understand/winter-trap/">The winter trap</a><a href="understand/health/">Inside a breath</a></div><div><strong>Find who can act</strong><a href="responsibility/">Who can fix this?</a><a href="responsibility/government/">Government accountability</a><a href="responsibility/citizens/">Your part in clean air</a><a href="responsibility/industries/">Industry and institutions</a></div><div><strong>Choose a response</strong><a href="collective-action/">Collective action</a><a href="solutions/">The clean air roadmap</a><a href="solutions/global-lessons/">Lessons from two cities</a><a href="action-lab/">Build a cleaner Delhi</a></div></nav></details></div></header>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <picture id="cover-photo"
+          ><source media="(max-width:640px)" srcset="assets/photos/delhi-hero-small.webp" />
+          <img
+            src="assets/photos/delhi-hero.webp"
+            alt="Delhi’s distant buildings seen through haze from Connaught Place."
+            width="1920"
+            height="1080"
+            fetchpriority="high"
+        /></picture>
+        <div class="hero-veil"></div>
+        <div class="wrap hero-wrap">
+          <div class="hero-copy">
+            <div class="eyeline film-kicker">An interactive documentary</div>
+            <h1 id="hero-title">THE AIR<br /><em>WE INHERIT</em></h1>
+            <p>
+              One shared sky. Three cities. A story about what we breathe, what it costs us, and who can
+              change it.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-action" href="#chapters"
+                ><svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 5h6c1.3 0 2.3.4 3 1.3C12.7 5.4 13.7 5 15 5h6v14h-6c-1.4 0-2.3.3-3 1-.7-.7-1.6-1-3-1H3zM12 6v14"
+                  /></svg
+                >Explore the chapters</a
+              ><button class="film-action" data-open-film>
+                <span class="ring"
+                  ><svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none" /></svg></span
+                >Film preview <small>00:42</small>
+              </button>
+            </div>
+          </div>
+          <div class="cover-footer">
+            <div class="locator">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z" />
+                <circle cx="12" cy="10" r="2.6" /></svg
+              ><span id="cover-caption" aria-live="polite">Delhi, India · 2006</span
+              ><span class="meta-sep"></span><a href="assets/photos/photography.html">Photo archive</a>
+            </div>
+            <div class="slide-controls" role="group" aria-label="Cover photographs">
+              <span class="slide-index"><b id="slide-count">01</b> / 03</span
+              ><button id="prev-slide" aria-label="Previous city photograph">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m14.5 6-6 6 6 6" />
+                </svg></button
+              ><button id="next-slide" aria-label="Next city photograph">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9.5 6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="chapters" class="chapter-index">
+        <div class="wrap">
+          <div class="index-heading">
+            <div>
+              <span class="eyeline">The documentary</span>
+              <h2>Explore the chapters<span class="acid">.</span></h2>
+            </div>
+            <span class="index-meta"
+              ><svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+              </svg>
+              Chapter index</span
+            >
+          </div>
+          <div class="chapter-grid">
+            <a class="chapter-tile ch-delhi" href="#delhi"
+              ><div class="tile-img">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/photos/delhi-street-card.webp"
+                  width="480"
+                  height="280"
+                  alt=""
+                /><span class="chapter-tag">CH. 01</span>
+              </div>
+              <div class="tile-copy">
+                <span>City monitor</span>
+                <h3>Delhi, on record</h3>
+              </div></a
+            ><a class="chapter-tile ch-health" href="#health"
+              ><div class="tile-img">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/lungs.svg"
+                  width="480"
+                  height="280"
+                  alt=""
+                /><span class="chapter-tag">CH. 02</span>
+              </div>
+              <div class="tile-copy">
+                <span>Human health</span>
+                <h3>Inside a breath</h3>
+              </div></a
+            ><a class="chapter-tile ch-cities" href="#cities"
+              ><div class="tile-img">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/photos/beijing-card.webp"
+                  width="480"
+                  height="280"
+                  alt=""
+                /><span class="chapter-tag">CH. 03</span>
+              </div>
+              <div class="tile-copy">
+                <span>City comparisons</span>
+                <h3>Cities that changed</h3>
+              </div></a
+            ><a class="chapter-tile ch-lab" href="#lab"
+              ><div class="tile-img">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/photos/london-card.webp"
+                  width="480"
+                  height="280"
+                  alt=""
+                /><span class="chapter-tag">CH. 04</span>
+              </div>
+              <div class="tile-copy">
+                <span>Policy workshop</span>
+                <h3>The Action Lab</h3>
+              </div></a
+            >
+          </div>
+        </div>
+      </section>
+      <div class="narrative">
+        <div class="wrap narrative-inner">
+          <div class="eyeline">Field notes / Delhi</div>
+          <div>
+            <h2>The school gate opens.<br />So does the day’s exposure.</h2>
+            <p>
+              Picture a child waiting for the bus, a vendor lifting a shutter, a cyclist at a red light.
+              Their mornings look different. None gets to choose the air on that street. Start with the
+              city’s reading, then follow a particle into the body.
+            </p>
+          </div>
+        </div>
+      </div>
+      <section class="document-section" id="delhi" aria-labelledby="delhi-title">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <span class="eyeline">Chapter 01 / Delhi</span>
+              <h2 id="delhi-title">Delhi, on record.</h2>
+            </div>
+            <p>
+              What does a day of breathing in Delhi look like in the official record? Read the city
+              bulletin and explore how the numbers move.
+            </p>
+          </div>
+          <div id="dashboard-app">
+            <p class="fallback">
+              Read the
+              <a href="https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20261123.pdf"
+                >CPCB bulletin for 23 November 2026 (PDF)</a
+              >. Enable JavaScript to explore the dashboard.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="document-section" id="health" aria-labelledby="health-title">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <span class="eyeline">Chapter 02 / Human health</span>
+              <h2 id="health-title">Inside a breath.</h2>
+            </div>
+            <p>
+              Follow fine particles from the airways into the lungs and circulation. Each view explains a
+              different part of the journey. <a href="understand/health/">Explore the health chapter</a>.
+            </p>
+          </div>
+          <div id="health-app">
+            <p class="fallback">
+              Fine particles can penetrate deep into the lungs.
+              <a
+                href="https://www.who.int/news-room/feature-stories/detail/what-are-the-who-air-quality-guidelines"
+                >Read the WHO evidence</a
+              >. Enable JavaScript to explore the body.
+            </p>
+          </div>
+        </div>
+      </section>
+      <aside class="health-note" aria-labelledby="future-title">
+        <div class="wrap health-note-inner">
+          <div class="health-stat">
+            <strong>4.2<span>m</span></strong>
+            <p>Estimated premature deaths worldwide attributable to outdoor air pollution in 2019.</p>
+            <a
+              href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health"
+              >WHO · Global estimate</a
+            >
+          </div>
+          <div class="health-future">
+            <span class="eyeline">Across a lifetime</span>
+            <h2 id="future-title">A childhood is longer than a smog season.</h2>
+            <p>
+              A daily reading tells the family at the bus stop about one 24-hour period. A child’s lungs
+              are still growing. Repeated exposure can impair that growth, and studies have found better
+              lung-function growth where air quality improved.
+            </p>
+            <a href="https://iris.who.int/bitstream/handle/10665/275545/WHO-CED-PHE-18.01-eng.pdf"
+              >WHO · Air pollution and child health (PDF)</a
+            >
+          </div>
+        </div>
+      </aside>
+      <section class="document-section" id="cities" aria-labelledby="cities-title">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <span class="eyeline">Chapter 03 / Field studies</span>
+              <h2 id="cities-title">Cities that changed.</h2>
+            </div>
+            <p>
+              Two cities measured different pollutants in different places. See what changed in each
+              city, which policies accompanied it, and where the comparison ends.
+            </p>
+          </div>
+          <p><a href="solutions/global-lessons/">Explore what Delhi can learn from both cities</a>.</p>
+          <div id="cities-app">
+            <p class="fallback">
+              Beijing reported annual PM₂.₅ falling from 89.5 to 30.5 µg/m³ between 2013 and 2024.
+              <a href="#sources">View the sources</a>. Enable JavaScript to compare years.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="document-section" id="lab" aria-labelledby="lab-title">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <span class="eyeline">Chapter 04 / Policy workshop</span>
+              <h2 id="lab-title">Clean-Air Action Lab.</h2>
+            </div>
+            <p>
+              Turn the city case studies into a brief for Delhi. Choose the policies you would pursue and
+              decide what evidence would tell you they worked.
+            </p>
+          </div>
+          <p><a href="action-lab/">Compare more policy scenarios and make a personal plan</a>.</p>
+          <div id="lab-app">
+            <p class="fallback">
+              Enable JavaScript to build and download a policy brief.
+              <a href="https://prana.cpcb.gov.in/">Explore India’s clean-air programme</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="sources" id="sources" aria-labelledby="source-title">
+        <div class="wrap">
+          <span class="eyeline">Research desk</span>
+          <h2 id="source-title">Sources &amp; field notes<span class="acid">.</span></h2>
+          <p class="sources-intro">
+            Read the original evidence, check the units, and trace each photograph to its creator.
+          </p>
+          <details>
+            <summary>Delhi observations and data availability</summary>
+            <div>
+              Delhi’s dashboard uses India’s National AQI. Check the report date on each reading. The
+              dashboard’s source notes identify the data provider and explain the archive fallback.
+              <a href="https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20261123.pdf"
+                >CPCB bulletin · 23 November 2026 (PDF)</a
+              >
+              · <a href="#delhi">Dashboard and methodology</a>
+            </div>
+          </details>
+          <details>
+            <summary>Health evidence and scientific illustrations</summary>
+            <div>
+              The animated particle paths explain possible routes of exposure. Particle counts, timing
+              and anatomy are schematic. Health risks describe exposed populations and depend on exposure
+              over time.
+              <a
+                href="https://www.who.int/news-room/feature-stories/detail/what-are-the-who-air-quality-guidelines"
+                >WHO air quality guidelines</a
+              >
+              ·
+              <a
+                href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health"
+                >WHO outdoor air pollution factsheet</a
+              >
+            </div>
+          </details>
+          <details>
+            <summary>Historical comparisons and policy evidence</summary>
+            <div>
+              The Beijing comparison tracks citywide annual PM₂.₅. London’s series tracks annual roadside
+              NO₂ in central London. Each uses µg/m³ and identifies its own monitoring scope. The lab
+              links each proposed measure to its evidence.
+              <a href="https://english.beijing.gov.cn/latest/news/202506/t20250604_4105331.html"
+                >Beijing municipal government</a
+              >
+              ·
+              <a href="https://www.london.gov.uk/media/105046/download"
+                >Greater London Authority, table 7 (PDF)</a
+              >
+            </div>
+          </details>
+          <details>
+            <summary>Photography, film and editorial approach</summary>
+            <div>
+              The introductory film is an animated photographic essay. Cover photography depicts a place
+              and moment. The dashboard supplies dated air measurements. The opening street scene invites
+              you to imagine a morning in Delhi.
+              <a href="assets/photos/photography.html">Photography credits and licences</a> ·
+              <button class="text-btn" data-open-film>Open film and transcript</button>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="#top"
+          ><svg
+            class="icon brandmark"
+            viewBox="0 0 36 34"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <g fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round">
+              <path
+                d="M3 13c5-1 6-8 12-8s7 6 15 3M3 18c6-1 8-10 14-10s8 7 15 3M3 23c7-1 9-11 15-11s9 7 15 3M5 27c7-2 9-11 15-11s8 6 13 3M11 29c5-3 7-10 13-9 3 0 5 3 8 2"
+              />
+            </g>
+          </svg>
+          Air Inherit.</a
+        ><span>Delhi &nbsp;/&nbsp; Beijing &nbsp;/&nbsp; London</span
+        ><a href="#top">Back to beginning</a>
+      </div>
+    </footer>
+  </body>
+</html>
